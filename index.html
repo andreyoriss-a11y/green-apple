@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kartu Ucapan 💜</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #5a189a, #9d4edd, #c77dff);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    /* partikel */
+    .particle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      animation: float 9s infinite ease-in-out;
+    }
+
+    .particle:nth-child(1){left:10%;animation-duration:7s}
+    .particle:nth-child(2){left:30%;animation-duration:9s}
+    .particle:nth-child(3){left:50%;animation-duration:6s}
+    .particle:nth-child(4){left:70%;animation-duration:10s}
+    .particle:nth-child(5){left:85%;animation-duration:8s}
+
+    @keyframes float {
+      0% { bottom:-20px; opacity:0 }
+      50% { opacity:1 }
+      100% { bottom:110%; opacity:0 }
+    }
+
+    /* amplop */
+    .envelope {
+      width: 260px;
+      height: 180px;
+      background: #ffffff;
+      position: relative;
+      border-radius: 14px;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+      cursor: pointer;
+      animation: fadeIn 1s ease;
+    }
+
+    .envelope:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #9d4edd, #e0aaff);
+      clip-path: polygon(0 0, 100% 0, 50% 55%);
+      border-radius: 14px 14px 0 0;
+    }
+
+    .envelope span {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      color: #5a189a;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* card */
+    .card {
+      background: white;
+      width: 360px;
+      padding: 36px 32px 34px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+      z-index: 2;
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1 {
+      color:#7b2cbf;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color:#555;
+      font-size:15px;
+      line-height:1.8;
+      margin: 0 0 24px;
+      min-height: 90px;
+    }
+
+    button {
+      margin: 0 6px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 22px;
+      background: #7b2cbf;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover { background:#5a189a }
+
+    .hidden { display:none }
+
+    @keyframes fadeIn {
+      from {opacity:0;transform:scale(0.95)}
+      to {opacity:1;transform:scale(1)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- partikel -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- interface amplop -->
+  <div class="envelope" id="envelope" onclick="openEnvelope()">
+    <span>Teruntuk Kadin silahkan klik 💜</span>
+  </div>
+
+  <!-- card utama -->
+  <div class="card hidden" id="main">
+    <h1 id="title"></h1>
+    <p id="content"></p>
+    <button onclick="prevPage()">⬅ Prev</button>
+    <button onclick="nextPage()">Next ➜</button>
+  </div>
+
+  <script>
+    let page = 0;
+    let typingInterval;
+
+    const pages = [
+      {
+        title: "Haii Sayangg 💜",
+        text: "Aku bikin ini pelan-pelan, sambil mikirin kamu 🥰."
+      },
+      {
+        title: "Tentang Kita",
+        text: "Terima kasih karena sudah memilihku, bahkan di saat aku masih banyak kurangnya."
+      },
+      {
+        title: "Perasaanku",
+        text: "Aku sangat bahagia karena kamu sudah hadir dan mewarnai hidupku, percayalah aku cuma butuh kamu."
+      },
+      {
+        title: "Harapanku",
+        text: "Kalau kamu sedang lelah jangan lupa istirahat yaa. Aku akan selalu ada disini, disamping kamu, jadikan aku rumah kedua kamu yaa."
+      },
+      {
+        title: "Terakhir",
+        text: "Terima kasih sudah bertahan sampai di sini. Aku sayangg bamgett sama kamu 💜"
+      }
+    ];
+
+    function openEnvelope(){
+      document.getElementById('envelope').classList.add('hidden');
+      document.getElementById('main').classList.remove('hidden');
+      render();
+    }
+
+    function render(){
+      document.getElementById('title').innerText = pages[page].title;
+      typeText(pages[page].text);
+    }
+
+    function nextPage(){ page=(page+1)%pages.length; render(); }
+    function prevPage(){ page=(page-1+pages.length)%pages.length; render(); }
+
+    function typeText(text){
+      const el = document.getElementById('content');
+      el.textContent = '';
+      let i = 0;
+      clearInterval(typingInterval);
+      typingInterval = setInterval(() => {
+        el.textContent += text[i];
+        i++;
+        if (i >= text.length) clearInterval(typingInterval);
+      }, 35);
+    }
+  </script>
+</body>
+</html>
